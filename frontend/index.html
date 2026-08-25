@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - My Todo App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Top Action Bar (Logout) -->
+    <div class="w-full max-w-lg flex justify-end mb-4">
+        <button 
+            id="logout-btn"
+            class="text-sm font-medium text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors"
+        >
+            Logout
+        </button>
+    </div>
+
+    <!-- Main Dashboard Card -->
+    <div class="bg-white p-6 rounded-xl shadow-md w-full max-w-lg">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+            <span>📝</span> My Tasks
+        </h1>
+
+        <!-- Task Input Form -->
+        <form id="todo-form" class="flex gap-2 mb-6">
+            <input 
+                type="text" 
+                id="todo-input" 
+                placeholder="What needs to be done?" 
+                required
+                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <button 
+                type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium transition-colors"
+            >
+                Add Task
+            </button>
+        </form>
+
+        <!-- Todo List Container -->
+        <div>
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Pending Tasks</h2>
+            <ul id="pending-list" class="space-y-2">
+                <!-- Dynamic JS Injection -->
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
